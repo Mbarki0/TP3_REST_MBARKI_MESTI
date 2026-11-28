@@ -9,6 +9,7 @@ Ce dossier est l'espace de travail du binôme pour le TP3.
 - Relevés `curl` A0 obtenus et classés le 23 novembre 2026.
 - Manipulation Postman A0 restant à reproduire par les deux étudiants.
 - Les formats du contrat HTTP hôtel–agence sont soumis à la validation du binôme.
+- A2 en cours : projet Maven de l'hôtel, catalogue en mémoire et tests métier.
 
 ## Organisation initiale
 
@@ -22,6 +23,7 @@ HAI704I_TP3_REST/
 |-- releves/
 |   `-- A0/
 `-- source/
+    `-- hotel/
 ```
 
 Le document détaillé de répartition se trouve dans `README_REPARTITION_BINOME.md`.
@@ -38,3 +40,14 @@ Chaque étape doit fournir :
 2. les commandes permettant de le reproduire ;
 3. une explication compréhensible par les deux étudiants ;
 4. les preuves à conserver pour le compte-rendu et la vidéo.
+
+## Notes pour le compte-rendu
+
+- A1 : conserver la conception initiale de l'hôtel et consigner les décisions
+  prises lors de la validation du contrat commun.
+- Début A2 : le catalogue Java est isolé du transport. Les tests du métier
+  vérifient les critères, la recherche et le prix du séjour. Les relevés HTTP
+  seront réalisés après branchement du contrôleur.
+- Usage de l'IA à déclarer : Codex a aidé à rédiger la conception A1 côté hôtel
+  et a proposé le projet Maven, le catalogue Java et ses tests. Le compte-rendu
+  final précisera les adaptations et les vérifications faites par le binôme.
