@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "HAI704I TP3 - A0 - Observation HTTP",
+    "description": "Collection minimale pour reproduire dans Postman trois échanges étudiés avec curl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "IGN - recherche Montpellier",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://data.geopf.fr/geocodage/search/?q=montpellier&limit=1",
+          "protocol": "https",
+          "host": ["data", "geopf", "fr"],
+          "path": ["geocodage", "search", ""],
+          "query": [
+            {"key": "q", "value": "montpellier"},
+            {"key": "limit", "value": "1"}
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GitHub - dépôt inexistant",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Accept", "value": "application/vnd.github+json", "type": "text"},
+          {"key": "X-GitHub-Api-Version", "value": "2022-11-28", "type": "text"}
+        ],
+        "url": {
+          "raw": "https://api.github.com/repos/hai704i-tp3/depot-qui-n-existe-certainement-pas-2026",
+          "protocol": "https",
+          "host": ["api", "github", "com"],
+          "path": ["repos", "hai704i-tp3", "depot-qui-n-existe-certainement-pas-2026"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "httpbingo - POST JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json", "type": "text"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"TP3 REST\"\n}",
+          "options": {
+            "raw": {"language": "json"}
+          }
+        },
+        "url": {
+          "raw": "https://httpbingo.org/post",
+          "protocol": "https",
+          "host": ["httpbingo", "org"],
+          "path": ["post"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
