@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 168
+Date: Sat, 28 Nov 2026 21:19:47 GMT
+
+{"elements":[],"page":0,"taille":20,"total":0,"liens":{"self":"http://127.0.0.1:64668/api/v1/offres?arrivee=2026-12-01&depart=2026-12-03&personnes=2&page=0&taille=20"}}

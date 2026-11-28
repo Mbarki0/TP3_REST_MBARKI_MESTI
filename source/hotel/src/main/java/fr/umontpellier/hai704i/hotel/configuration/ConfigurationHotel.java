@@ -1,9 +1,13 @@
 package fr.umontpellier.hai704i.hotel.configuration;
 
+import fr.umontpellier.hai704i.hotel.depot.DepotReservations;
+import fr.umontpellier.hai704i.hotel.depot.memoire.DepotReservationsMemoire;
 import fr.umontpellier.hai704i.hotel.domaine.CatalogueOffres;
 import fr.umontpellier.hai704i.hotel.domaine.IdentiteHotel;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
+import fr.umontpellier.hai704i.hotel.service.ServiceReservations;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -11,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Configuration
+@EnableConfigurationProperties(ConfigurationAgences.class)
 public class ConfigurationHotel {
 
     @Bean
@@ -27,5 +32,15 @@ public class ConfigurationHotel {
                 new Offre("1", "Simple", 1, new BigDecimal("90.00")),
                 new Offre("7", "Double vue jardin", 2, new BigDecimal("120.00"))
         ));
+    }
+
+    @Bean
+    DepotReservations depotReservations() {
+        return new DepotReservationsMemoire();
+    }
+
+    @Bean
+    ServiceReservations serviceReservations(CatalogueOffres catalogue, DepotReservations depot) {
+        return new ServiceReservations(catalogue, depot);
     }
 }

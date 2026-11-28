@@ -1,0 +1,7 @@
+HTTP/1.1 200 
+ETag: "3"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 21:19:51 GMT
+
+{"reference":"R-7c681d66-ab2b-4e5b-8901-e5ba1d79f4a0","statut":"ANNULEE","offreId":"7","arrivee":"2026-12-01","depart":"2026-12-03","personnes":1,"client":{"nom":"Lovelace","prenom":"Ada"},"prixTotal":"240.00","devise":"EUR","liens":{"offre":"http://127.0.0.1:64668/api/v1/offres/7","self":"http://127.0.0.1:64668/api/v1/reservations/R-7c681d66-ab2b-4e5b-8901-e5ba1d79f4a0"}}

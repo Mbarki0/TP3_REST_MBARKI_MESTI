@@ -1,6 +1,7 @@
 package fr.umontpellier.hai704i.hotel.api;
 
 import fr.umontpellier.hai704i.hotel.domaine.OffreIntrouvable;
+import fr.umontpellier.hai704i.hotel.domaine.RefusReservation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.TypeMismatchException;
@@ -34,6 +35,46 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
         probleme.setType(URI.create(TYPES + "offre-inconnue"));
         probleme.setTitle("Offre inconnue");
         return createResponseEntity(probleme, HttpHeaders.EMPTY, HttpStatus.NOT_FOUND, requete);
+    }
+
+    @ExceptionHandler(AuthentificationAgences.SecretInvalide.class)
+    ResponseEntity<Object> authentificationRequise(WebRequest requete) {
+        var entetes = new HttpHeaders();
+        entetes.set(HttpHeaders.WWW_AUTHENTICATE, "Bearer realm=\"hotel\"");
+        return probleme(HttpStatus.UNAUTHORIZED, "authentification-requise", "Authentification requise",
+                "Fournissez le secret d'une agence autorisée.", entetes, requete);
+    }
+
+    @ExceptionHandler(RefusReservation.class)
+    ResponseEntity<Object> reservationRefusee(RefusReservation erreur, WebRequest requete) {
+        String detail = erreur.getMessage();
+        var entetes = HttpHeaders.EMPTY;
+        return switch (erreur.motif()) {
+            case DEMANDE_INVALIDE -> probleme(HttpStatus.UNPROCESSABLE_CONTENT,
+                    "demande-invalide", "Demande invalide", detail, entetes, requete);
+            case OFFRE_INCONNUE -> probleme(HttpStatus.UNPROCESSABLE_CONTENT,
+                    "offre-inconnue", "Offre inconnue", detail, entetes, requete);
+            case OFFRE_DEJA_PRISE -> probleme(HttpStatus.CONFLICT,
+                    "offre-deja-prise", "Offre déjà prise", detail, entetes, requete);
+            case CLE_REUTILISEE -> probleme(HttpStatus.UNPROCESSABLE_CONTENT,
+                    "cle-idempotence-reutilisee", "Clé d'idempotence réutilisée", detail, entetes, requete);
+            case RESERVATION_INCONNUE -> probleme(HttpStatus.NOT_FOUND,
+                    "reservation-inconnue", "Réservation inconnue", detail, entetes, requete);
+            case ACCES_REFUSE -> probleme(HttpStatus.FORBIDDEN,
+                    "acces-refuse", "Accès refusé", detail, entetes, requete);
+            case RESERVATION_ANNULEE -> probleme(HttpStatus.CONFLICT,
+                    "reservation-annulee", "Réservation annulée", detail, entetes, requete);
+            case VERSION_PERIMEE -> probleme(HttpStatus.PRECONDITION_FAILED,
+                    "version-perimee", "Version périmée", detail, entetes, requete);
+        };
+    }
+
+    private ResponseEntity<Object> probleme(HttpStatus statut, String type, String titre,
+                                             String detail, HttpHeaders entetes, WebRequest requete) {
+        ProblemDetail corps = ProblemDetail.forStatusAndDetail(statut, detail);
+        corps.setType(URI.create(TYPES + type));
+        corps.setTitle(titre);
+        return createResponseEntity(corps, entetes, statut, requete);
     }
 
     @ExceptionHandler(Exception.class)
@@ -109,6 +150,7 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
             case 406 -> "format-non-acceptable";
             case 415 -> "format-non-supporte";
             case 422 -> "demande-invalide";
+            case 428 -> "if-match-requis";
             default -> "statut-" + statut;
         };
     }
@@ -121,6 +163,7 @@ public class GestionErreurs extends ResponseEntityExceptionHandler {
             case 406 -> "Format de réponse non acceptable";
             case 415 -> "Format de requête non pris en charge";
             case 422 -> "Demande invalide";
+            case 428 -> "If-Match requis";
             case 500 -> "Erreur interne";
             default -> titre;
         };

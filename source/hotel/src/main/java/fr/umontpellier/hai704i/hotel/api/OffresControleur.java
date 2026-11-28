@@ -8,6 +8,7 @@ import fr.umontpellier.hai704i.hotel.domaine.IdentiteHotel;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
 import fr.umontpellier.hai704i.hotel.domaine.OffreIntrouvable;
 import fr.umontpellier.hai704i.hotel.domaine.RechercheOffres;
+import fr.umontpellier.hai704i.hotel.service.ServiceReservations;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -32,11 +33,14 @@ import java.util.Optional;
 public class OffresControleur {
 
     private final CatalogueOffres catalogue;
+    private final ServiceReservations reservations;
     private final PhotosDemonstration photos;
     private final OffreVue.HotelVue hotelVue;
 
-    public OffresControleur(CatalogueOffres catalogue, IdentiteHotel hotel, PhotosDemonstration photos) {
+    public OffresControleur(CatalogueOffres catalogue, ServiceReservations reservations,
+                            IdentiteHotel hotel, PhotosDemonstration photos) {
         this.catalogue = catalogue;
+        this.reservations = reservations;
         this.photos = photos;
         this.hotelVue = new OffreVue.HotelVue(hotel.id(), hotel.nom(), hotel.ville(), hotel.etoiles());
     }
@@ -55,7 +59,7 @@ public class OffresControleur {
         }
 
         RechercheOffres recherche = lireRecherche(ville, arrivee, depart, personnes);
-        List<Offre> offres = catalogue.rechercher(recherche);
+        List<Offre> offres = reservations.rechercherOffres(recherche);
         int debut = (int) Math.min(offres.size(), (long) page * taille);
         int fin = (int) Math.min(offres.size(), (long) debut + taille);
         List<OffreVue> elements = offres.subList(debut, fin).stream()

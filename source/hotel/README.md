@@ -2,9 +2,9 @@
 
 Ce projet Maven correspond au processus hôtel. Le catalogue est modélisé en
 Java dans le paquetage `domaine`. Il sépare les critères de recherche et les
-données d'une offre. La recherche couvre déjà la ville et la capacité. Les
-dates valides servent à calculer le prix total. Le filtrage par disponibilité
-dépendra des réservations de l'étape A5.
+données d'une offre. La recherche couvre la ville, la capacité et, lorsque les
+dates sont indiquées, la disponibilité. Les dates servent aussi à calculer
+le prix total du séjour.
 
 ## Compiler et vérifier le métier
 
@@ -67,5 +67,21 @@ binôme.
 
 `GestionErreurs` centralise la traduction des erreurs en
 `application/problem+json`. Les [commandes et les réponses relevées](../../releves/A3/README.md)
-couvrent les erreurs de lecture. Les refus de création de réservation seront
-vérifiés avec l'étape A5.
+couvrent les erreurs de lecture et les refus de création de réservation.
+
+## Réserver et annuler (A5)
+
+L'hôtel expose `POST /api/v1/reservations` puis `GET`, `PATCH` et `DELETE`
+sur l'URI annoncée par `Location`. Chaque appel fournit le secret configuré
+dans l'en-tête `Authorization: Bearer …`. Pour les essais, les identifiants
+fictifs sont `demo-atlas` et `demo-zenith`. Les variables `SECRET_ATLAS` et
+`SECRET_ZENITH` permettent de les surcharger au lancement.
+
+Le `POST` attend `Idempotency-Key`. Le `PATCH` attend `If-Match` avec la
+version lue. Les dates sont fixes après création. Une réservation annulée
+reste lisible et libère le créneau. Le [parcours curl A5](../../releves/A5/README.md)
+explique les choix et renvoie aux réponses brutes.
+
+Les règles de réservation vivent dans `ServiceReservations`. Celui-ci
+dépend de l'interface `DepotReservations`. Le stockage actuel est en mémoire
+et sera complété par JPA/H2 en A8.

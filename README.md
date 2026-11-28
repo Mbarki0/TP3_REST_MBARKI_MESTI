@@ -10,8 +10,10 @@ Ce dossier est l'espace de travail du binôme pour le TP3.
 - Manipulation Postman A0 restant à reproduire par les deux étudiants.
 - Les formats du contrat HTTP hôtel–agence sont soumis à la validation du binôme.
 - A2 vérifiée sur le service hôtel en mémoire : liste filtrée, détail et image JPEG.
-- A3 : erreurs de lecture vérifiées en `application/problem+json`. Les cas
-  liés à une écriture seront relevés avec A5.
+- A3 vérifiée : six statuts minimum, `Allow` sur le `405` et réponses
+  `application/problem+json`.
+- A5 côté hôtel vérifiée en mémoire : création, rejeu, modification
+  conditionnelle et annulation. Propagation de la clé à vérifier en intégration.
 
 ## Organisation initiale
 
@@ -50,9 +52,11 @@ Chaque étape doit fournir :
 - A2 : le catalogue Java est isolé du transport. Les tests du métier vérifient
   les critères, la recherche et le prix du séjour. Les commandes et les
   résultats HTTP se trouvent dans le [README du service hôtel](source/hotel/README.md).
-- A3 : le [dossier des relevés](releves/A3/README.md) explique les échanges
-  vérifiés et les captures à compléter quand la réservation sera disponible.
+- A3 : le [dossier des relevés](releves/A3/README.md) explique les refus de
+  lecture et de création, et les statuts correspondants.
+- A5 : le [parcours de réservation](releves/A5/README.md) distingue le rejeu,
+  la concurrence sur un créneau et la précondition de modification.
 - Usage de l'IA à déclarer : Codex a aidé à rédiger la conception A1 côté hôtel
-  et à réaliser le projet Maven, le catalogue, ses tests, l'API de lecture et
-  le gestionnaire central des erreurs. Le compte-rendu final précisera les
-  adaptations et les vérifications faites par le binôme.
+  et à réaliser le projet Maven, le catalogue, les API de lecture et de
+  réservation, le gestionnaire d'erreurs et les tests. Le compte-rendu final
+  précisera les adaptations et les vérifications faites par le binôme.

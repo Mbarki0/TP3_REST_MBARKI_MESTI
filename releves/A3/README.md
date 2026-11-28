@@ -43,15 +43,24 @@ Le type de média des réponses d’erreur est `application/problem+json`. Le co
 contient `type` pour identifier la catégorie, `title` pour la résumer, `status`
 pour le statut, `detail` pour le diagnostic et `instance` pour le chemin.
 
-## Relevés à compléter avec les réservations (A5)
+## Relevés de création obtenus avec A5
 
-- `400` avec un corps JSON réellement illisible et `422` avec un corps JSON
-  lisible mais invalide. Les relevés ci-dessus établissent déjà cette
-  distinction pour les paramètres de recherche.
-- `409` après une tentative de réservation d’un créneau déjà occupé.
-- `415` après l’envoi d’un corps dans un format non accepté par le point
-  d’accès de création de réservation. Le serveur juge ici le format
-  **de la requête**, indiqué par `Content-Type`.
+| Statut | Situation et raison | Relevé |
+|---|---|---|
+| `400` | La syntaxe du JSON est incomplète. Le serveur ne peut pas lire le corps. | [Corps illisible](400-corps-illisible.http) |
+| `409` | Une demande distincte vise un créneau déjà occupé. Le conflit dépend de l'état actuel de l'hôtel. | [Chambre occupée](409-chambre-occupee.http) |
+| `415` | Le corps est envoyé avec `Content-Type: text/plain` alors que le `POST` attend du JSON. Ce code concerne le format de la requête. | [Corps texte](415-corps-texte.http) |
+| `422` | Le JSON est lisible. Il demande trois personnes pour une offre de capacité deux. | [Corps invalide](422-corps-invalide.http) |
 
-Ces relevés doivent provenir du point d’accès A5 et seront ajoutés à ce dossier
-avant de déclarer le point de contrôle A3 entièrement franchi.
+Pour reproduire le `409`, suivre la création puis la demande distincte du
+[parcours A5](../A5/README.md). Pour les trois autres cas, reprendre les variables
+`$api`, `$atlas`, `$json` et `$demande` de ce parcours, avant la première création.
+
+```powershell
+curl.exe -i -H $atlas -H $json -H 'Idempotency-Key: syntaxe' --data-binary '{"offreId":' "$api/reservations"
+curl.exe -i -H $atlas -H 'Content-Type: text/plain' -H 'Idempotency-Key: media' --data-binary $demande "$api/reservations"
+curl.exe -i -H $atlas -H $json -H 'Idempotency-Key: validation' --data-binary ($demande.Replace('"personnes":2','"personnes":3')) "$api/reservations"
+```
+
+Les relevés couvrent maintenant les six statuts minimum d’A3 et l’en-tête
+`Allow` du `405`.

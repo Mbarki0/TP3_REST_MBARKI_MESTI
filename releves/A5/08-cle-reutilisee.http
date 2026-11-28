@@ -1,0 +1,6 @@
+HTTP/1.1 422 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 21:19:46 GMT
+
+{"detail":"Cette clé a déjà servi pour une autre demande.","instance":"/api/v1/reservations","status":422,"title":"Clé d'idempotence réutilisée","type":"https://hai704i.example/probleme/cle-idempotence-reutilisee"}
