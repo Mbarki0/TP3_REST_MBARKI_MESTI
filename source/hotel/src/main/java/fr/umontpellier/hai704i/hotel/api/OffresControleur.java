@@ -6,6 +6,7 @@ import fr.umontpellier.hai704i.hotel.configuration.PhotosDemonstration;
 import fr.umontpellier.hai704i.hotel.domaine.CatalogueOffres;
 import fr.umontpellier.hai704i.hotel.domaine.IdentiteHotel;
 import fr.umontpellier.hai704i.hotel.domaine.Offre;
+import fr.umontpellier.hai704i.hotel.domaine.OffreIntrouvable;
 import fr.umontpellier.hai704i.hotel.domaine.RechercheOffres;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -94,7 +95,7 @@ public class OffresControleur {
 
     private Offre trouverOffre(String id) {
         return catalogue.trouver(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Offre inconnue"));
+                .orElseThrow(() -> new OffreIntrouvable(id));
     }
 
     private OffreVue vue(Offre offre, Optional<BigDecimal> prixTotal) {

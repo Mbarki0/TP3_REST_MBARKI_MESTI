@@ -61,5 +61,11 @@ Les propriétés `hotel.id`, `hotel.nom`, `hotel.ville` et `hotel.etoiles`
 peuvent être surchargées au lancement. Par exemple, ajouter
 `--hotel.id=comedie --server.port=8102` pour distinguer une deuxième instance.
 La spécification commune de l'interface hôtel–agence reste à valider avec le
-binôme. L'étape suivante, A3, portera sur les réponses d'erreur
-`application/problem+json`.
+binôme.
+
+## Vérifier les erreurs (A3)
+
+`GestionErreurs` centralise la traduction des erreurs en
+`application/problem+json`. Les [commandes et les réponses relevées](../../releves/A3/README.md)
+couvrent les erreurs de lecture. Les refus de création de réservation seront
+vérifiés avec l'étape A5.
