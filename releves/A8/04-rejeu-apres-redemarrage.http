@@ -1,0 +1,9 @@
+HTTP/1.1 200 
+Location: http://127.0.0.1:11073/api/v1/reservations/R-3c690402-99f3-48e0-a7a1-ec9d3f8e76ae
+ETag: "2"
+Idempotent-Replay: true
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 21:36:58 GMT
+
+{"reference":"R-3c690402-99f3-48e0-a7a1-ec9d3f8e76ae","statut":"CONFIRMEE","offreId":"7","arrivee":"2026-12-01","depart":"2026-12-03","personnes":1,"client":{"nom":"Lovelace","prenom":"Augusta"},"prixTotal":"240.00","devise":"EUR","liens":{"self":"http://127.0.0.1:11073/api/v1/reservations/R-3c690402-99f3-48e0-a7a1-ec9d3f8e76ae","offre":"http://127.0.0.1:11073/api/v1/offres/7"}}

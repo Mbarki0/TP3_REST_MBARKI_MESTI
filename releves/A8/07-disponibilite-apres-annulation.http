@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 482
+Date: Sat, 28 Nov 2026 21:37:00 GMT
+
+{"elements":[{"id":"7","hotel":{"id":"preuve-a81","nom":"HÃ´tel du Peyrou","ville":"Montpellier","etoiles":4},"chambre":"Double vue jardin","capacite":2,"prixParNuit":"120.00","prixTotal":"240.00","devise":"EUR","liens":{"self":"http://127.0.0.1:11073/api/v1/offres/7","photo":"http://127.0.0.1:11073/api/v1/offres/7/photo"}}],"page":0,"taille":20,"total":1,"liens":{"self":"http://127.0.0.1:11073/api/v1/offres?arrivee=2026-12-01&depart=2026-12-03&personnes=2&page=0&taille=20"}}

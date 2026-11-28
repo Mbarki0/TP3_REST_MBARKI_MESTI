@@ -14,6 +14,8 @@ Ce dossier est l'espace de travail du binôme pour le TP3.
   `application/problem+json`.
 - A5 côté hôtel vérifiée en mémoire : création, rejeu, modification
   conditionnelle et annulation. Propagation de la clé à vérifier en intégration.
+- A8.1 : dépôt JPA/H2 en fichier par défaut. Réservation, version et rejeu
+  retrouvés après redémarrage. Le profil `memoire` sert aux essais isolés.
 
 ## Organisation initiale
 
@@ -56,7 +58,10 @@ Chaque étape doit fournir :
   lecture et de création, et les statuts correspondants.
 - A5 : le [parcours de réservation](releves/A5/README.md) distingue le rejeu,
   la concurrence sur un créneau et la précondition de modification.
+- A8.1 : le [parcours de persistance](releves/A8/README.md) expose la frontière
+  du dépôt et la comparaison avant/après redémarrage.
 - Usage de l'IA à déclarer : Codex a aidé à rédiger la conception A1 côté hôtel
   et à réaliser le projet Maven, le catalogue, les API de lecture et de
-  réservation, le gestionnaire d'erreurs et les tests. Le compte-rendu final
-  précisera les adaptations et les vérifications faites par le binôme.
+  réservation, le gestionnaire d'erreurs, le dépôt JPA et les tests. Le
+  compte-rendu final précisera les adaptations et les vérifications faites
+  par le binôme.

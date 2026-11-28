@@ -83,5 +83,25 @@ reste lisible et libère le créneau. Le [parcours curl A5](../../releves/A5/REA
 explique les choix et renvoie aux réponses brutes.
 
 Les règles de réservation vivent dans `ServiceReservations`. Celui-ci
-dépend de l'interface `DepotReservations`. Le stockage actuel est en mémoire
-et sera complété par JPA/H2 en A8.
+dépend de l'interface `DepotReservations`.
+
+## Conserver les réservations (A8.1)
+
+Par défaut, le service utilise Spring Data JPA et H2 en mode fichier. La
+version vérifiée utilise Spring Data JPA 4.1.1, Hibernate 7.4.5.Final et
+H2 2.4.240, avec Maven 3.9.16 et JDK 22.0.1 (cible Java 17). La
+commande de lancement habituelle ouvre `jdbc:h2:file:./donnees/peyrou`. Le
+fichier `.mv.db` se trouve sous `donnees/`, relativement au dossier de lancement.
+Chaque valeur de `hotel.id` donne un fichier différent. Pour retrouver les
+réservations après arrêt, relancer avec le même identifiant depuis le même
+dossier. Pour un essai vierge, choisir un nouvel identifiant.
+
+Le profil `memoire` sélectionne l'ancienne réalisation du dépôt et désactive
+la source de données. Pour l'activer :
+
+```powershell
+java -jar target/hotel.jar --spring.profiles.active=memoire
+```
+
+Le [parcours A8.1](../../releves/A8/README.md) détaille la procédure de
+redémarrage et les vérifications du rejeu.

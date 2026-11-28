@@ -1,0 +1,8 @@
+HTTP/1.1 201 
+Location: http://127.0.0.1:11107/api/v1/reservations/R-13f384ab-71ea-4368-8ce1-0a2294af5531
+ETag: "1"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 21:37:42 GMT
+
+{"reference":"R-13f384ab-71ea-4368-8ce1-0a2294af5531","statut":"CONFIRMEE","offreId":"7","arrivee":"2026-12-01","depart":"2026-12-03","personnes":2,"client":{"nom":"Lovelace","prenom":"Ada"},"prixTotal":"240.00","devise":"EUR","liens":{"self":"http://127.0.0.1:11107/api/v1/reservations/R-13f384ab-71ea-4368-8ce1-0a2294af5531","offre":"http://127.0.0.1:11107/api/v1/offres/7"}}

@@ -1,0 +1,6 @@
+HTTP/1.1 404 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 28 Nov 2026 21:37:41 GMT
+
+{"detail":"Réservation inconnue.","instance":"/api/v1/reservations/R-3c690402-99f3-48e0-a7a1-ec9d3f8e76ae","status":404,"title":"Réservation inconnue","type":"https://hai704i.example/probleme/reservation-inconnue"}

@@ -8,7 +8,9 @@ mémoire neuf. Le parcours de vérification comprend 20 échanges A5 et 4
 
 ## Reproduire le parcours
 
-Construire et lancer l’hôtel comme indiqué dans le [README du service](../../source/hotel/README.md). Dans un deuxième terminal PowerShell, utiliser les identifiants fictifs du profil de démonstration.
+Construire l’hôtel comme indiqué dans le [README du service](../../source/hotel/README.md)
+et lancer `java -jar target/hotel.jar --spring.profiles.active=memoire` depuis
+`source/hotel`. Dans un deuxième terminal PowerShell, utiliser les identifiants fictifs.
 
 ```powershell
 $api = 'http://localhost:8101/api/v1'
@@ -66,6 +68,6 @@ Le rejeu après modification ou annulation renvoie la réservation dans son éta
 courant. Le [rejeu après annulation](19-rejeu-apres-annulation.http) permet de
 vérifier que la chambre n’est pas réservée de nouveau.
 
-Le dépôt en mémoire perd ses données au redémarrage. La démonstration de
-persistance relève d’A8. La propagation de la même clé du comparateur à
-l’hôtel se vérifiera pendant l’intégration avec l’agence.
+Le dépôt en mémoire perd ses données au redémarrage. Le parcours de
+[persistance A8.1](../A8/README.md) utilise le dépôt JPA. La propagation de
+la même clé du comparateur à l’hôtel se vérifiera pendant l’intégration avec l’agence.
