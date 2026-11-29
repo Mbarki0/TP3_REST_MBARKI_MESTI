@@ -1,6 +1,6 @@
 # HAI704I - TP3 - Services web REST
 
-Ce dossier est l'espace de travail du binôme pour le TP3.
+L'espace de travail de notre groupe binôme (Mohammed M'BARKI && Mohamed MESTI) pour le TP3.
 
 ## État actuel
 
