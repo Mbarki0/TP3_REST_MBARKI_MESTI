@@ -1,0 +1,6 @@
+HTTP/1.1 412 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sun, 29 Nov 2026 02:24:21 GMT
+
+{"detail":"Relisez la réservation pour obtenir son ETag courant.","instance":"/api/v1/reservations/saint-roch:R-929aae59-335c-49c4-b4df-75f39f57397a","status":412,"title":"Version périmée","type":"https://hai704i.example/probleme/version-perimee"}

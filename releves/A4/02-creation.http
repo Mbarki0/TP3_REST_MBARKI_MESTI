@@ -1,0 +1,8 @@
+HTTP/1.1 201 
+Location: http://localhost:8201/api/v1/reservations/peyrou:R-a5fb8ad9-ae02-4c49-a25d-134e67c07651
+ETag: "1"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 29 Nov 2026 02:23:27 GMT
+
+{"reference":"peyrou:R-a5fb8ad9-ae02-4c49-a25d-134e67c07651","statut":"CONFIRMEE","offreId":"peyrou:7","hotel":"peyrou","arrivee":"2026-12-01","depart":"2026-12-03","personnes":2,"client":{"nom":"Lovelace","prenom":"Ada"},"prixTotal":"264.00","devise":"EUR","liens":{"self":"http://localhost:8201/api/v1/reservations/peyrou:R-a5fb8ad9-ae02-4c49-a25d-134e67c07651","offre":"http://localhost:8201/api/v1/offres/peyrou:7"}}

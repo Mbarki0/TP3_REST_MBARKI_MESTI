@@ -1,0 +1,6 @@
+HTTP/1.1 502 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sun, 29 Nov 2026 02:23:34 GMT
+
+{"detail":"Aucun hôtel n'a pu répondre (1 incident(s)).","instance":"/api/v1/offres","status":502,"title":"Aucun hôtel disponible","type":"https://hai704i.example/probleme/hotels-indisponibles","incidents":[{"fournisseur":"peyrou","cause":"INJOIGNABLE","detail":"connexion impossible à http://localhost:8101"}]}

@@ -9,3 +9,4 @@ donnees/
 
 # Certaines captures A0 brutes contiennent des adresses IP de connexion.
 /releves/A0/
+demo-execution/

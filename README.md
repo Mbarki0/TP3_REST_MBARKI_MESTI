@@ -16,6 +16,16 @@ Ce dossier est l'espace de travail du binôme pour le TP3.
   conditionnelle et annulation. Propagation de la clé à vérifier en intégration.
 - A8.1 : dépôt JPA/H2 en fichier par défaut. Réservation, version et rejeu
   retrouvés après redémarrage. Le profil `memoire` sert aux essais isolés.
+- A4, A6, A7, A8.2 (lot de Mohamed) : projets `source/agence` et
+  `source/comparateur` réalisés, en attente de relecture par Mohammed.
+  `mvn clean verify` passe sur les trois projets (10 + 27 + 16 tests).
+  Chaîne vérifiée en processus séparés : 3 hôtels (dont un lent), 2 agences
+  à 10 % et 25 %, comparateur en CLI. Relevés dans `releves/A4`, `A6`, `A7`
+  et `A8.2`. Contrat proposé : [A1 agence](docs/A1_CONCEPTION_AGENCE.md).
+  Lancement et scénario vidéo : [démo](docs/README_DEMO_AGENCE_COMPARATEUR.md).
+- Côté hôtel, deux ajouts sont à relire : le filtre `InjectionPannes`
+  (`--hotel.latence-ms`, `--hotel.panne-500`, inactif par défaut) et
+  l'échappement Unicode de `hotel.nom`.
 
 ## Organisation initiale
 
@@ -24,12 +34,21 @@ HAI704I_TP3_REST/
 |-- README.md
 |-- docs/
 |   |-- A0_ANALYSE_HTTP.md
-|   `-- A1_CONCEPTION_HOTEL.md
+|   |-- A1_CONCEPTION_HOTEL.md
+|   |-- A1_CONCEPTION_AGENCE.md
+|   |-- COMPTE_RENDU_A4_A6_A7_A8-2.md
+|   `-- README_DEMO_AGENCE_COMPARATEUR.md
 |-- postman/
 |-- releves/
-|   `-- A0/
+|   |-- A0/  A3/  A5/  A8/        (hôtel)
+|   `-- A4/  A6/  A7/  A8.2/      (agence, comparateur, CLI)
+|-- scripts/
+|   |-- demo.sh                   démarrer / arrêter hôtels et agences
+|   `-- releves-agence.sh         rejouer les relevés A4, A6, A7
 `-- source/
-    `-- hotel/
+    |-- hotel/
+    |-- agence/
+    `-- comparateur/
 ```
 
 Le document détaillé de répartition se trouve dans `README_REPARTITION_BINOME.md`.

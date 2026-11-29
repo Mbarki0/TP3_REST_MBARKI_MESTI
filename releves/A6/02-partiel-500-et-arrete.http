@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 418
+Date: Sun, 29 Nov 2026 02:23:53 GMT
+
+{"agence":"essai","elements":[],"total":0,"partiel":true,"incidents":[{"fournisseur":"lez","cause":"ERREUR_FOURNISSEUR","detail":"l'hôtel a répondu 500 (Panne simulée (hotel.panne-500).)"},{"fournisseur":"ferme","cause":"INJOIGNABLE","detail":"connexion impossible à http://localhost:8109"}],"liens":{"self":"http://localhost:8209/api/v1/offres?ville=Montpellier&arrivee=2026-12-01&depart=2026-12-03&personnes=2"}}

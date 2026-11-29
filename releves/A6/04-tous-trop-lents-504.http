@@ -1,0 +1,6 @@
+HTTP/1.1 504 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sun, 29 Nov 2026 02:24:03 GMT
+
+{"detail":"Aucun hôtel n'a pu répondre (1 incident(s)).","instance":"/api/v1/offres","status":504,"title":"Aucun hôtel n'a répondu à temps","type":"https://hai704i.example/probleme/hotels-delai-depasse","incidents":[{"fournisseur":"antigone","cause":"DELAI_LECTURE","detail":"connecté, mais pas de réponse dans le délai fixé"}]}

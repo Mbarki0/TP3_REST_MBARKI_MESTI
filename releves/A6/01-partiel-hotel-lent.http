@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 652
+Date: Sun, 29 Nov 2026 02:23:44 GMT
+
+{"agence":"atlas","elements":[{"id":"saint-roch:7","hotel":{"id":"saint-roch","nom":"Hôtel Saint-Roch","ville":"Montpellier","etoiles":4},"chambre":"Double vue jardin","capacite":2,"prixParNuit":"132.00","prixTotal":"264.00","devise":"EUR","liens":{"self":"http://localhost:8201/api/v1/offres/saint-roch:7","photo":"http://localhost:8201/api/v1/offres/saint-roch:7/photo"}}],"total":1,"partiel":true,"incidents":[{"fournisseur":"antigone","cause":"DELAI_LECTURE","detail":"connecté, mais pas de réponse dans le délai fixé"}],"liens":{"self":"http://localhost:8201/api/v1/offres?ville=Montpellier&arrivee=2026-12-01&depart=2026-12-03&personnes=2"}}
